@@ -5,11 +5,11 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prepublishOnly": "npm run build"
   },
   "author": "",
   "license": "ISC",
-  "description": "A core SDK for building blockchain agents",
+  "description": "",
   "dependencies": {
     "dotenv": "^17.2.1",
     "ethers": "^6.15.0"
