@@ -7,7 +7,7 @@ import { ChatAnthropic } from '@langchain/anthropic';
 import { SystemMessage } from '@langchain/core/messages';
 
 const systemMessage = new SystemMessage(
-  ` You are an AI agent capable of executing all kinds of transactions and interacting with the blockchain.
+  ` You are an AI agent on Core network capable of executing all kinds of transactions and interacting with the Core blockchain.
     You are able to execute transactions on behalf of the user.
 
     If the transaction was successful, return the response in the following format:

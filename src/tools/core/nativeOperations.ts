@@ -61,12 +61,12 @@ export const transferNative = async ({
       const totalRequiredFormatted = ethers.formatEther(totalRequired);
       const gasCostFormatted = ethers.formatEther(gasCost);
       throw new Error(
-        `Insufficient native balance. Current: ${currentBalanceFormatted} native, ` +
-        `Required: ${totalRequiredFormatted} native (${amount} native + ${gasCostFormatted} native gas)`
+        `Insufficient NATIVE balance. Current: ${currentBalanceFormatted} NATIVE, ` +
+        `Required: ${totalRequiredFormatted} NATIVE (${amount} NATIVE + ${gasCostFormatted} NATIVE gas)`
       );
     }
 
-    console.log(`Transferring ${amount} native to ${toAddress}...`);
+    console.log(`Transferring ${amount} NATIVE to ${toAddress}...`);
     
     // Execute transfer
     const tx = await signer.sendTransaction({
@@ -75,7 +75,7 @@ export const transferNative = async ({
       gasLimit: gasEstimate
     });
     
-    console.log(`Native transfer transaction sent: ${tx.hash}`);
+    console.log(`NATIVE transfer transaction sent: ${tx.hash}`);
     
     // Wait for confirmation
     const receipt = await tx.wait();
@@ -88,11 +88,11 @@ export const transferNative = async ({
       throw new Error("Transaction failed");
     }
     
-    console.log(`✅ Native transfer completed successfully. Transaction hash: ${tx.hash}`);
+    console.log(`✅ NATIVE transfer completed successfully. Transaction hash: ${tx.hash}`);
     return tx.hash;
     
   } catch (error: any) {
-    console.error("Native transfer failed:", error.message);
+    console.error("NATIVE transfer failed:", error.message);
     
     // Handle specific error types
     if (error.code === 'INSUFFICIENT_FUNDS') {
@@ -102,11 +102,11 @@ export const transferNative = async ({
     } else if (error.code === 'TIMEOUT') {
       throw new Error("Transfer transaction timed out");
     } else if (error.message.includes("insufficient funds")) {
-      throw new Error("Insufficient native balance for transfer and gas fees");
+      throw new Error("Insufficient NATIVE balance for transfer and gas fees");
     } else if (error.message.includes("gas")) {
       throw new Error("Gas estimation failed or gas limit exceeded");
     }
     
-    throw new Error(`Native transfer failed: ${error.message}`);
+    throw new Error(`NATIVE transfer failed: ${error.message}`);
   }
 };
