@@ -61,12 +61,12 @@ export const transferNative = async ({
       const totalRequiredFormatted = ethers.formatEther(totalRequired);
       const gasCostFormatted = ethers.formatEther(gasCost);
       throw new Error(
-        `Insufficient native balance. Current: ${currentBalanceFormatted} Native, ` +
-        `Required: ${totalRequiredFormatted} Native (${amount} Native + ${gasCostFormatted} Native gas)`
+        `Insufficient native balance. Current: ${currentBalanceFormatted} native, ` +
+        `Required: ${totalRequiredFormatted} native (${amount} native + ${gasCostFormatted} native gas)`
       );
     }
 
-    console.log(`Transferring ${amount} Native to ${toAddress}...`);
+    console.log(`Transferring ${amount} native to ${toAddress}...`);
     
     // Execute transfer
     const tx = await signer.sendTransaction({

@@ -2,8 +2,8 @@ import { ethers, Provider, Wallet } from "ethers";
 import "dotenv/config";
 
 // Validate environment variables
-if (!process.env.RPC_URL) {
-  throw new Error("RPC_URL is required in .env file");
+if (!process.env.CORE_RPC_URL) {
+  throw new Error("CORE_RPC_URL is required in .env file");
 }
 
 if (!process.env.PRIVATE_KEY) {
@@ -19,7 +19,7 @@ let provider: Provider;
 let wallet: Wallet;
 
 try {
-  provider = new ethers.JsonRpcProvider(process.env.RPC_URL);
+  provider = new ethers.JsonRpcProvider(process.env.CORE_RPC_URL);
 } catch (error) {
   throw new Error(`Failed to initialize provider with RPC URL: ${error}`);
 }
@@ -49,4 +49,24 @@ export const getAgentAddress = (): string => {
     throw new Error("Wallet not initialized");
   }
   return wallet.address;
+};
+
+export const initializeClient = (privateKey: string, rpcUrl: string): void => {
+  try {
+    provider = new ethers.JsonRpcProvider(rpcUrl);
+    wallet = new ethers.Wallet(privateKey, provider);
+  } catch (error) {
+    throw new Error(`Failed to initialize client: ${error}`);
+  }
+};
+
+export const setCurrentPrivateKey = (privateKey: string): void => {
+  try {
+    if (!provider) {
+      throw new Error("Provider not initialized. Call initializeClient first.");
+    }
+    wallet = new ethers.Wallet(privateKey, provider);
+  } catch (error) {
+    throw new Error(`Failed to set private key: ${error}`);
+  }
 }; 
