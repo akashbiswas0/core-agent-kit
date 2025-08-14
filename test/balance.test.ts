@@ -26,15 +26,15 @@ const test = async (name: string, testFn: () => Promise<void>) => {
   }
 };
 
-// Test NATIVE balance
-await test('get NATIVE balance', async () => {
+// Test native balance
+await test('get native balance', async () => {
   const balance = await agent.getNativeBalance();
-  console.log('NATIVE Balance:', balance);
+  console.log('Native Balance:', balance);
 });
 
-// Test NATIVE balance via natural language
-await test('get NATIVE balance via natural language', async () => {
-  const result = await agent.execute('Get my NATIVE balance');
+// Test native balance via natural language
+await test('get native balance via natural language', async () => {
+  const result = await agent.execute('Get my native token balance');
   console.log('Agent response:', result);
 });
 

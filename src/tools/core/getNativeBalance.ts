@@ -24,7 +24,7 @@ export const getNativeBalance = async ({
     const balance = await provider.getBalance(addressToCheck);
     const formattedBalance = ethers.formatEther(balance);
     const numericBalance = parseFloat(formattedBalance);
-    return `${numericBalance} NATIVE`;
+    return `${numericBalance} Native Token`;
   } catch (error: any) {
     throw new Error(`Error: ${error.message}`);
   }

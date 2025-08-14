@@ -10,7 +10,7 @@ export const createTestAgent = (config?: Partial<CoreAgentConfig>): CoreAgent =>
 
   const defaultConfig: CoreAgentConfig = {
     privateKey: config.privateKey,
-    rpcUrl: config?.rpcUrl || 'https://rpc.coredao.org',
+    rpcUrl: config?.rpcUrl || 'https://rpc.test.btcs.network',
     model: config?.model || 'gpt-4o-mini',
     openAiApiKey: config?.openAiApiKey,
     anthropicApiKey: config?.anthropicApiKey,

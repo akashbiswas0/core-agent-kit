@@ -33,8 +33,8 @@ const withPrivateKey = <T>(
 
 // Schema definitions
 const transferNativeSchema = z.object({
-  toAddress: z.string().describe('The wallet address to transfer NATIVE to'),
-  amount: z.string().describe('The amount of NATIVE to transfer'),
+  toAddress: z.string().describe('The wallet address to transfer native tokens to'),
+  amount: z.string().describe('The amount of native tokens to transfer'),
 });
 
 const transferErc20Schema = z.object({
@@ -49,7 +49,7 @@ const burnErc20Schema = z.object({
 });
 
 const getNativeBalanceSchema = z.object({
-  walletAddress: z.string().nullable().optional().describe('The wallet address to check NATIVE balance (optional, uses agent wallet if not provided)'),
+  walletAddress: z.string().nullable().optional().describe('The wallet address to check native token balance (optional, uses agent wallet if not provided)'),
 });
 
 const getErc20BalanceSchema = z.object({
@@ -69,7 +69,7 @@ const deployContractSchema = z.object({
 export const createTools = (agent: CoreAgentInterface) => [
   tool(withPrivateKey(transferNative, agent), {
     name: 'transfer_native',
-    description: 'Transfer NATIVE (native Core token) to another wallet',
+    description: 'Transfer native tokens to another wallet',
     schema: transferNativeSchema,
   }),
 
@@ -87,7 +87,7 @@ export const createTools = (agent: CoreAgentInterface) => [
 
   tool(withPrivateKey(getNativeBalance, agent), {
     name: 'get_native_balance',
-    description: 'Get NATIVE balance of a wallet',
+    description: 'Get native token balance of a wallet',
     schema: getNativeBalanceSchema,
   }),
 
@@ -99,7 +99,7 @@ export const createTools = (agent: CoreAgentInterface) => [
 
   tool(withPrivateKey(deployContract, agent), {
     name: 'deploy_contract',
-    description: 'Deploy a smart contract to Core network',
+    description: 'Deploy a smart contract to the network',
     schema: deployContractSchema,
   }),
 ];
